@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OR LUXE — إكسسوارات نسائية</title>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --card: #141418;
+      --gold: #d4af37;
+      --gold-soft: #f0d77a;
+      --cta: #f5b700;
+      --text: #f5f5f7;
+      --muted: #a6a6b0;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 520px; margin: 0 auto; padding: 16px 14px 48px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--card); margin-bottom: 14px;
+    }
+    .brand { color: var(--gold); font-weight: 800; font-size: 1.1rem; letter-spacing: 1px; }
+    .badge { font-size: 0.78rem; color: var(--gold-soft); background: rgba(212,175,55,0.12); padding: 4px 10px; border-radius: 999px; }
+
+    .gallery { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
+    .main-img-wrap { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 1 / 1; background: #1d1d22; }
+    .main-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .thumbs img {
+      width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px;
+      cursor: pointer; border: 2px solid transparent; opacity: 0.7; transition: 0.2s;
+    }
+    .thumbs img.active { border-color: var(--gold); opacity: 1; }
+
+    .info { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .info h1 { font-size: 1.25rem; margin-bottom: 6px; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 12px; }
+    .price { color: var(--gold-soft); font-size: 1.5rem; font-weight: 800; }
+    .old-price { color: var(--muted); text-decoration: line-through; font-size: 0.95rem; }
+    .features { list-style: none; display: grid; gap: 6px; font-size: 0.92rem; color: #ddd; }
+
+    .cta-btn {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: var(--cta); color: #111; font-weight: 900; font-size: 1.1rem;
+      padding: 15px; border-radius: 12px; margin-top: 14px; border: none; cursor: pointer;
+    }
+    .cta-btn:hover { filter: brightness(1.05); }
+
+    .order-box {
+      margin-top: 18px; background: var(--card); border: 1.5px solid var(--gold);
+      border-radius: 16px; padding: 18px;
+    }
+    .order-box h2 { color: var(--gold-soft); font-size: 1.15rem; margin-bottom: 4px; }
+    .order-box p.sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.9rem; margin-bottom: 5px; color: #eee; }
+    .field input, .field select {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #333;
+      background: #0d0d10; color: var(--text); font-size: 0.98rem;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--gold); }
+
+    .summary-box {
+      margin-top: 12px; padding: 14px; border-radius: 12px;
+      background: #0e0e12; border: 1px solid var(--border);
+      display: grid; gap: 8px; font-size: 0.95rem;
+    }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; }
+    .summary-total {
+      padding-top: 8px; border-top: 1px solid rgba(212, 175, 55, 0.2);
+      font-size: 1.12rem; font-weight: 800; color: var(--gold-soft);
+    }
+
+    .msg {
+      display: none; margin-top: 14px; padding: 14px; border-radius: 12px;
+      font-weight: 700; text-align: center; font-size: 0.95rem;
+    }
+    .msg.ok { display: block; background: rgba(34,197,94,0.15); border: 1px solid #22c55e; color: #86efac; }
+    .msg.err { display: block; background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">OR LUXE</div>
+      <div class="badge">الدفع عند الاستلام</div>
+    </div>
+
+    <div class="gallery">
+      <div class="main-img-wrap">
+        <img id="mainImg" src="1.jpg" alt="OR LUXE" />
+      </div>
+      <div class="thumbs">
+        <img class="active" src="1.jpg" onclick="setImg(this)" />
+        <img src="2.jpg" onclick="setImg(this)" />
+        <img src="3.jpg" onclick="setImg(this)" />
+        <img src="4.jpg" onclick="setImg(this)" />
+      </div>
+    </div>
+
+    <div class="info">
+      <h1>طقم إكسسوارات نسائية — OR LUXE</h1>
+      <div class="price-row">
+        <span class="price">2,500 دج</span>
+        <span class="old-price">3,000 دج</span>
+      </div>
+      <ul class="features">
+        <li>✨ لمعان يدوم وجودة ممتازة للمناسبات واللبس اليومي</li>
+        <li>🚚 توصيل سريع للمنزل أو لمكتب الاستلام</li>
+        <li>📞 تأكيد الطلب بالهاتف قبل الإرسال</li>
+      </ul>
+      <a href="#orderFormBox" class="cta-btn">أطلب الآن</a>
+    </div>
+
+    <div id="orderFormBox" class="order-box">
+      <h2>استمارة الطلب السريع</h2>
+      <p class="sub">عمر معلوماتك وسنتصل بك لتأكيد الطلبية</p>
+
+      <form id="codForm">
+        <div class="field">
+          <label>الاسم واللقب *</label>
+          <input type="text" name="name" required placeholder="مثال: أمينة بن علي" />
+        </div>
+
+        <div class="field">
+          <label>رقم الهاتف *</label>
+          <input type="tel" name="phone" required pattern="0[567][0-9]{8}" placeholder="05 / 06 / 07..." />
+        </div>
+
+        <div class="field">
+          <label>الولاية *</label>
+          <select id="wilayaSelect" name="wilaya" required>
+            <option value="">اختر الولاية</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>البلدية / العنوان *</label>
+          <input type="text" name="commune" required placeholder="البلدية أو الحي" />
+        </div>
+
+        <div class="field">
+          <label>نوع التوصيل *</label>
+          <select id="deliverySelect" name="delivery" required>
+            <option value="office">المكتب (Stop Desk)</option>
+            <option value="home">المنزل (A domicile)</option>
+          </select>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>ثمن المنتج:</span>
+            <span id="productPriceText">2,500 دج</span>
+          </div>
+          <div class="summary-row">
+            <span>ثمن التوصيل:</span>
+            <span id="shippingPriceText">—</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>الثمن الإجمالي:</span>
+            <span id="totalPriceText">2,500 دج</span>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="cta-btn">تأكيد الطلب الآن</button>
+        <div id="msgBox" class="msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby_hopFFn4U6EaObCS6K03EJbWTwmMXigHcydLGY6DSUl95gV84TEeuwOXeiEHNzqE/exec";
+    const PRODUCT_PRICE = 2500;
+
+    const SHIPPING_RATES = [
+      { code: "01", name: "أدرار", office: 550, home: 1150 },
+      { code: "02", name: "الشلف", office: 300, home: 500 },
+      { code: "03", name: "الأغواط", office: 450, home: 850 },
+      { code: "04", name: "أم البواقي", office: 450, home: 850 },
+      { code: "05", name: "باتنة", office: 450, home: 850 },
+      { code: "06", name: "بجاية", office: 450, home: 800 },
+      { code: "07", name: "بسكرة", office: 450, home: 800 },
+      { code: "08", name: "بشار", office: 500, home: 1100 },
+      { code: "09", name: "البليدة", office: 400, home: 600 },
+      { code: "10", name: "البويرة", office: 400, home: 700 },
+      { code: "11", name: "تمنراست", office: 600, home: 1200 },
+      { code: "12", name: "تبسة", office: 450, home: 900 },
+      { code: "13", name: "تلمسان", office: 400, home: 750 },
+      { code: "14", name: "تيارت", office: 400, home: 650 },
+      { code: "15", name: "تيزي وزو", office: 400, home: 700 },
+      { code: "16", name: "الجزائر", office: 400, home: 650 },
+      { code: "17", name: "الجلفة", office: 450, home: 800 },
+      { code: "18", name: "جيجل", office: 450, home: 800 },
+      { code: "19", name: "سطيف", office: 450, home: 700 },
+      { code: "20", name: "سعيدة", office: 400, home: 650 },
+      { code: "21", name: "سكيكدة", office: 450, home: 750 },
+      { code: "22", name: "سيدي بلعباس", office: 400, home: 700 },
+      { code: "23", name: "عنابة", office: 450, home: 750 },
+      { code: "24", name: "قالمة", office: 450, home: 850 },
+      { code: "25", name: "قسنطينة", office: 450, home: 750 },
+      { code: "26", name: "المدية", office: 400, home: 650 },
+      { code: "27", name: "مستغانم", office: 400, home: 600 },
+      { code: "28", name: "المسيلة", office: 450, home: 800 },
+      { code: "29", name: "معسكر", office: 400, home: 650 },
+      { code: "30", name: "ورقلة", office: 500, home: 950 },
+      { code: "31", name: "وهران", office: 400, home: 600 },
+      { code: "32", name: "البيض", office: 500, home: 900 },
+      { code: "34", name: "برج بوعريريج", office: 450, home: 850 },
+      { code: "35", name: "بومرداس", office: 400, home: 700 },
+      { code: "36", name: "الطارف", office: 450, home: 800 },
+      { code: "38", name: "تيسمسيلت", office: 400, home: 650 },
+      { code: "39", name: "الوادي", office: 500, home: 950 },
+      { code: "40", name: "خنشلة", office: 450, home: 850 },
+      { code: "41", name: "سوق أهراس", office: 500, home: 850 },
+      { code: "42", name: "تيبازة", office: 400, home: 650 },
+      { code: "43", name: "ميلة", office: 450, home: 850 },
+      { code: "44", name: "عين الدفلى", office: 400, home: 600 },
+      { code: "45", name: "النعامة", office: 450, home: 900 },
+      { code: "46", name: "عين تموشنت", office: 400, home: 700 },
+      { code: "47", name: "غرداية", office: 500, home: 950 },
+      { code: "48", name: "غليزان", office: 400, home: 600 },
+      { code: "49", name: "تيميمون", office: 550, home: 1050 },
+      { code: "51", name: "أولاد جلال", office: 400, home: 750 },
+      { code: "52", name: "بني عباس", office: 550, home: 1200 },
+      { code: "53", name: "عين صالح", office: 600, home: 1150 },
+      { code: "55", name: "تقرت", office: 450, home: 650 },
+      { code: "57", name: "المغير", office: 450, home: 900 },
+      { code: "58", name: "المنيعة", office: 500, home: 1000 }
+    ]; //[cite: 2]
+
+    const wSelect = document.getElementById("wilayaSelect");
+    const dSelect = document.getElementById("deliverySelect");
+    const shippingText = document.getElementById("shippingPriceText");
+    const totalText = document.getElementById("totalPriceText");
+
+    SHIPPING_RATES.forEach((w, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = `${w.code} - ${w.name}`;
+      wSelect.appendChild(opt);
+    });
+
+    function formatDzd(amount) {
+      return `${Number(amount).toLocaleString("en-US")} دج`;
+    }
+
+    function getPricing() {
+      const wIdx = wSelect.value;
+      const deliveryType = dSelect.value;
+      if (wIdx === "") {
+        return { wilayaObj: null, deliveryFee: 0, totalPrice: PRODUCT_PRICE };
+      }
+      const wilayaObj = SHIPPING_RATES[Number(wIdx)];
+      const deliveryFee = deliveryType === "home" ? wilayaObj.home : wilayaObj.office;
+      return {
+        wilayaObj,
+        deliveryFee,
+        totalPrice: PRODUCT_PRICE + deliveryFee
+      };
+    }
+
+    function updateSummary() {
+      const { wilayaObj, deliveryFee, totalPrice } = getPricing();
+      if (!wilayaObj) {
+        shippingText.textContent = "—";
+        totalText.textContent = formatDzd(PRODUCT_PRICE);
+        return;
+      }
+      shippingText.textContent = formatDzd(deliveryFee);
+      totalText.textContent = formatDzd(totalPrice);
+    }
+
+    wSelect.addEventListener("change", updateSummary);
+    dSelect.addEventListener("change", updateSummary);
+
+    function setImg(el) {
+      document.getElementById("mainImg").src = el.src;
+      document.querySelectorAll(".thumbs img").forEach(i => i.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    const form = document.getElementById("codForm");
+    const btn = document.getElementById("submitBtn");
+    const msgBox = document.getElementById("msgBox");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!SCRIPT_URL.startsWith("https://script.google.com/")) {
+        msgBox.className = "msg err";
+        msgBox.textContent = "يرجى وضع رابط Apps Script الصحيح داخل الكود أولاً.";
+        return;
+      }
+
+      const { wilayaObj, deliveryFee, totalPrice } = getPricing();
+      if (!wilayaObj) {
+        msgBox.className = "msg err";
+        msgBox.textContent = "يرجى اختيار الولاية أولاً.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "جاري إرسال الطلب...";
+      msgBox.className = "msg";
+
+      const fd = new FormData(form);
+      const deliveryLabel = dSelect.value === "home" ? "المنزل" : "المكتب";
+      const payload = {
+        name: fd.get("name"),
+        phone: fd.get("phone"),
+        wilaya: `${wilayaObj.code} - ${wilayaObj.name}`,
+        commune: fd.get("commune"),
+        delivery: deliveryLabel,
+        product: "OR LUXE",
+        productPrice: PRODUCT_PRICE,
+        deliveryFee: deliveryFee,
+        totalPrice: totalPrice
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        msgBox.className = "msg ok";
+        msgBox.textContent = `✅ تم تسجيل طلبك بنجاح! المجموع: ${formatDzd(totalPrice)}. سنتصل بك لتأكيده.`;
+        form.reset();
+        updateSummary();
+      } catch (err) {
+        msgBox.className = "msg err";
+        msgBox.textContent = "حدث خطأ مؤقت، أعد المحاولة أو تواصل معنا.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "تأكيد الطلب الآن";
+      }
+    });
+
+    updateSummary();
+  </script>
+</body>
+</html>
